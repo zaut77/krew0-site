@@ -32,7 +32,7 @@ function makeContractPdf(c){
   const fill=x=>pdfTxt(x.replace(FLD,(_,q,k)=>q?' '+(cval(c,k)?BOXON:BOX)+' ':(cval(c,k)||'______________')));
   function para(txt,o){
     const set=()=>{doc.setFont(o.font||BODY,o.style||'normal');doc.setFontSize(o.size);doc.setTextColor(...(o.col||BLK))}; set();
-    const firma=/(Firma|Cliente X|Professionista X)\s+_{20,}\s*$/.test(txt); // riga di firma del cliente
+    let firma=/(Firma|Cliente X|Professionista X)\s+_{20,}\s*$/.test(txt); // riga di firma del cliente: se ne evidenzia la scritta
     const ind=o.ind||0, sp=doc.getTextWidth(' '), max=Wd()-ind, lines=[]; let cur=[], cw=0;
     for(const w of txt.split(/\s+/).filter(Boolean)){const wl=ww(w); if(cur.length&&cw+sp+wl>max){lines.push(cur);cur=[w];cw=wl}else{cw+=(cur.length?sp:0)+wl;cur.push(w)}}
     if(cur.length)lines.push(cur);
@@ -41,7 +41,7 @@ function makeContractPdf(c){
       if(o.align==='center')x=x0+(W-tw-sp*(ws.length-1))/2;
       else if(o.align==='justify'&&i<lines.length-1&&ws.length>1)gap=Math.min((W-tw)/(ws.length-1),sp*4);
       if(o.bullet&&!i)doc.text(o.bullet,X()+(o.bx||0),y);
-      for(const w of ws){if(w===BOX||w===BOXON){doc.setDrawColor(0);doc.setLineWidth(.25);doc.rect(x+.3,y-2.4,2.5,2.5); if(w===BOXON){doc.line(x+.3,y-2.4,x+2.8,y+.1);doc.line(x+2.8,y-2.4,x+.3,y+.1)}}else{doc.text(w,x,y); if(firma&&/^_{20,}$/.test(w))doc.addImage(BRAND.spunta,'PNG',x+ww(w)/2-8,y-9.2,16,8.9)} x+=ww(w)+gap}
+      for(const w of ws){if(w===BOX||w===BOXON){doc.setDrawColor(0);doc.setLineWidth(.25);doc.rect(x+.3,y-2.4,2.5,2.5); if(w===BOXON){doc.line(x+.3,y-2.4,x+2.8,y+.1);doc.line(x+2.8,y-2.4,x+.3,y+.1)}}else{if(firma&&/^(Cliente|Professionista|Firma)$/.test(w)){firma=false;doc.setFillColor(255,236,60);doc.rect(x-.7,y-3.7,ww(w)+1.4,4.6,'F');doc.setTextColor(...(o.col||BLK))}doc.text(w,x,y)} x+=ww(w)+gap}
       y+=o.pitch});
     y+=o.gap||0;
   }
@@ -66,7 +66,7 @@ function makeContractPdf(c){
     yy=small('Le parti hanno facoltà di recedere in ogni momento dal presente accordo, con un preavviso pari a quello previsto nel contratto di conto corrente per il recesso da quest’ultimo rapporto, da darsi mediante comunicazione scritta. Il sottoscrittore prende atto che sono applicate le condizioni già indicate nel contratto di conto corrente, in precedenza sottoscritto fra le parti, o comunque rese pubbliche presso gli sportelli della banca e tempo per tempo vigenti. Per quanto non espressamente previsto dalle presenti disposizioni, sono applicabili le “Norme che regolano i conti correnti di corrispondenza e servizi connessi” a suo tempo sottoscritte dalle parti, che formano parte integrante del presente contratto.',yy+1.2);
     small('L’addebito in conto corrente può richiedere un massimo di 5 giorni lavorativi per essere processato.',yy+1.2);
     const ld=[cval(c,'luogo'),cval(c,'data')].filter(Boolean).join(', ');
-    t('Luogo e data '+(ld||'...................................'),21.1,255.5);t('Firma del sottoscrittore.........................................',98.4,255.5);doc.addImage(BRAND.spunta,'PNG',150,246.4,16,8.9);
+    t('Luogo e data '+(ld||'...................................'),21.1,255.5);doc.setFont(F,'normal');doc.setFontSize(10);doc.setFillColor(255,236,60);doc.rect(97.7,251.6,doc.getTextWidth('Firma del sottoscrittore')+1.4,4.8,'F');t('Firma del sottoscrittore.........................................',98.4,255.5);
     small('Il sottoscrittore revoca l’autorizzazione permanente di addebito in c/c in oggetto, aperto presso di Voi, degli ordini di incasso elettronici inviati dall’Azienda e contrassegnati con le coordinate dell’Azienda creditrice surriportate o aggiornate d’iniziativa dall’Azienda.',262.5);
     t('Luogo e data ...................................',21.1,282.5);t('Firma del sottoscrittore.........................................',98.4,282.5);
     doc.setFont(F,'normal');doc.setFontSize(7);doc.text(doc.splitTextToSize('AVVERTENZE Il sottoscrittore del modulo deve essere sempre persona fisica. Nel caso di c/c intestato a persona giuridica coincide con il soggetto delegato ad operare sul conto. Nel caso di c/c intestato a persona fisica coincide con il titolare medesimo ovvero con il soggetto delegato ad operare sullo stesso.',188),10,288.5);

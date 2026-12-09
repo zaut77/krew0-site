@@ -18,7 +18,7 @@ function pdfMsg(k, testo) { const el = $(`[data-pdfmsg="${k}"]`); el.textContent
 /** Abilita o blocca i pulsanti di uscita in base alla validità del preventivo. */
 function syncOutput(k) {
   const bloccato = !!Q[k].blocked;
-  document.querySelectorAll(`[data-pdf="${k}"],[data-pdf="${k}-c"],[data-view="${k}"]`).forEach(b => { b.disabled = bloccato; });
+  document.querySelectorAll(`[data-pdf="${k}"]`).forEach(b => { b.disabled = bloccato; });
   document.querySelectorAll(`[data-mail="${k}"],[data-mailto="${k}"]`).forEach(a => a.setAttribute('aria-disabled', bloccato));
   $(`[data-share="${k}"]`).disabled = bloccato;
 }

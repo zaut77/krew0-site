@@ -142,14 +142,14 @@ function contractErrors(c) {
       if (e) out.push({ cid: `${g.id}_${i}`, e: `${unit.nome || TIPI[g.tipo] + ' ' + (i + 1)}: ${e}` });
     }
   });
-  const m = sottoMinimo(c); if (m) out.push({ e: m });
   return out;
 }
 
 /** Mostra gli errori sopra il contratto e colora di rosso i campi coinvolti. */
 function showContractErrors(c) {
   const errs = contractErrors(c), min = C[c].min;
-  showNotes($(`#${c}-cerr`), errs.map(x => ['bad', x.e]));
+  const avviso = sottoMinimo(c); // sotto il minimo: avviso, il contratto si scarica lo stesso
+  showNotes($(`#${c}-cerr`), errs.map(x => ['bad', x.e]).concat(avviso ? [['warn', avviso]] : []));
   document.querySelectorAll(`#${c}-contract .fld, .cin[data-c="${c}"]`).forEach(el => {
     const k = el.dataset.k, cid = el.dataset.cid;
     const formato = errs.some(x => (k && x.k === k) || (cid && el.dataset.f === 'pi' && x.cid === cid));
@@ -198,17 +198,13 @@ async function caricaSportelli() {
 function setCampo(c, k, v) { if (v) C[c].user[k] = v; else delete C[c].user[k]; if (k === 'sIban' && v) caricaSportelli(); }
 
 /**
- * Chiude la modifica di un campo: forma canonica, prezzo mai sotto il minimo.
+ * Chiude la modifica di un campo: forma canonica (un prezzo sotto il minimo si segnala, non si blocca).
  * @returns {string} messaggio d'errore sul prezzo, oppure ''
  */
 function chiudiCampo(c, k) {
   const st = C[c], t = ftype(c, k);
   if (st.user[k] != null && t) st.user[k] = normVal(t, st.user[k]);
-  if (st.min[k] != null && st.user[k] != null && !(itNum(st.user[k]) >= st.min[k] - 0.005)) {
-    delete st.user[k];
-    return `Errore: il campo "${NOMI[k]}" non può scendere sotto ${dec(st.min[k])} €. Ho ripristinato il valore.`;
-  }
-  return '';
+  return ''; // sotto il minimo il valore resta: ne avvisa showContractErrors senza bloccare
 }
 
 /* ---- eventi dei campi (delegati: il contratto viene ridisegnato spesso) ---- */
