@@ -17,14 +17,14 @@ function renderPmi() {
 
   // campo prezzo: suggerimento, minimo e stato d'errore
   const campo = $('#pmi-ov');
-  campo.placeholder = dec(r.base); campo.dataset.min = r.base; campo.classList.toggle('bad', r.sotto);
+  campo.placeholder = dec(r.appl); campo.dataset.min = r.base; campo.classList.toggle('bad', r.sotto);
 
   // conto
   $('#pmi-fascia').textContent = `${r.nome} fino a ${int(r.soglia)} documenti`;
   $('#pmi-sum').innerHTML = `
     <div><span>Documenti all'anno</span><span>${int(r.docs)}</span></div>
-    <div><span>Minimo di listino</span><span>${eur(r.base)}</span></div>
-    ${d.ov != null ? `<div><span>Prezzo proposto</span><span>${eur(r.appl)}</span></div>` : ''}
+    <div><span>${d.reg === 'sem' ? 'Costo azienda (minimo)' : 'Minimo di listino'}</span><span>${eur(r.base)}</span></div>
+    ${d.ov != null || r.appl !== r.base ? `<div><span>Prezzo proposto</span><span>${eur(r.appl)}</span></div>` : ''}
     <div><span>Eccedenza stimata (${int(r.oltre)} doc × ${eur(L.ecc)}), a consuntivo</span><span>${eur(r.ecc)}</span></div>
     <div><span>Imponibile annuo</span><span>${eur(r.imp)}</span></div>
     <div><span>IVA ${LISTINO.iva}%</span><span>${eur(r.iva)}</span></div>

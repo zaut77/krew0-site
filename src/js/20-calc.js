@@ -86,7 +86,7 @@ function calcPmi(d) {
   else if (docs <= L.ord1Max) { base = L.ord1; soglia = L.ord1Max; nome = 'Ordinaria'; }
   else { base = L.ord2; soglia = L.ord2Max; nome = 'Ordinaria'; }
   const oltre = Math.max(0, docs - soglia), ecc = oltre * L.ecc;
-  const appl = d.ov == null ? base : d.ov;
+  const appl = d.ov == null ? (d.reg === 'sem' ? L.semProp : base) : d.ov; // semplificata: si parte da semProp, il minimo resta il costo azienda
   const imp = appl + ecc, iva = imp * LISTINO.iva / 100;
   // canone mensile = prezzo annuo / 12; l'eccedenza si paga a consuntivo e non entra nel canone
   const mese = appl / 12;

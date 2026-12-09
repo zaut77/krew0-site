@@ -907,6 +907,7 @@ const LISTINO = Object.freeze({
     // dal Full studi (mail "Richiesta preventivo" del 13/10/2026), non ancora confermata.
     hold: 2500, holdMax: 1500,
     ord2: 3300, ord2Max: 1500,  // ordinaria da 501 a 1.500 documenti
+    semProp: 3300,              // semplificata: prezzo da cui partire (il minimo, 2.700, è il costo azienda)
     sem: 2700, semMax: 500,     // semplificata fino a 500 documenti (2.700 dal 25/11/2026)
     // Forfettaria diretta: 200 € l'anno è il minimo (Ciancarelli 23/10/2026; stesso importo nella mail
     // ING del 20/11, dove Parretta conferma 100 documenti inclusi). Oltre, come le PMI: 1,50 €/documento.
@@ -1131,7 +1132,7 @@ function calcPmi(d) {
   else if (docs <= L.ord1Max) { base = L.ord1; soglia = L.ord1Max; nome = 'Ordinaria'; }
   else { base = L.ord2; soglia = L.ord2Max; nome = 'Ordinaria'; }
   const oltre = Math.max(0, docs - soglia), ecc = oltre * L.ecc;
-  const appl = d.ov == null ? base : d.ov;
+  const appl = d.ov == null ? (d.reg === 'sem' ? L.semProp : base) : d.ov; // semplificata: si parte da semProp, il minimo resta il costo azienda
   const imp = appl + ecc, iva = imp * LISTINO.iva / 100;
   // canone mensile = prezzo annuo / 12; l'eccedenza si paga a consuntivo e non entra nel canone
   const mese = appl / 12;
@@ -2082,14 +2083,14 @@ function renderPmi() {
 
   // campo prezzo: suggerimento, minimo e stato d'errore
   const campo = $('#pmi-ov');
-  campo.placeholder = dec(r.base); campo.dataset.min = r.base; campo.classList.toggle('bad', r.sotto);
+  campo.placeholder = dec(r.appl); campo.dataset.min = r.base; campo.classList.toggle('bad', r.sotto);
 
   // conto
   $('#pmi-fascia').textContent = `${r.nome} fino a ${int(r.soglia)} documenti`;
   $('#pmi-sum').innerHTML = `
     <div><span>Documenti all'anno</span><span>${int(r.docs)}</span></div>
-    <div><span>Minimo di listino</span><span>${eur(r.base)}</span></div>
-    ${d.ov != null ? `<div><span>Prezzo proposto</span><span>${eur(r.appl)}</span></div>` : ''}
+    <div><span>${d.reg === 'sem' ? 'Costo azienda (minimo)' : 'Minimo di listino'}</span><span>${eur(r.base)}</span></div>
+    ${d.ov != null || r.appl !== r.base ? `<div><span>Prezzo proposto</span><span>${eur(r.appl)}</span></div>` : ''}
     <div><span>Eccedenza stimata (${int(r.oltre)} doc × ${eur(L.ecc)}), a consuntivo</span><span>${eur(r.ecc)}</span></div>
     <div><span>Imponibile annuo</span><span>${eur(r.imp)}</span></div>
     <div><span>IVA ${LISTINO.iva}%</span><span>${eur(r.iva)}</span></div>
@@ -2967,7 +2968,7 @@ $('#brandmark').innerHTML = `<img src="${BRAND.logo}" alt="Yuxme">`;
   const tabella = (id, righe) => { $('#' + id).innerHTML = righe.map(r => `<span>${esc(r[0])}</span><span>${esc(r[1])}</span>`).join(''); };
   tabella('l-pmi', [
     [`Ordinaria fino a ${int(L.pmi.ord1Max)} documenti`, eur(L.pmi.ord1)], [`Ordinaria da ${int(L.pmi.ord1Max + 1)} a ${int(L.pmi.ord2Max)} documenti`, eur(L.pmi.ord2)],
-    [`Semplificata fino a ${int(L.pmi.semMax)} documenti`, eur(L.pmi.sem)],
+    [`Semplificata fino a ${int(L.pmi.semMax)} documenti, costo azienda (minimo)`, eur(L.pmi.sem)], ['Semplificata: prezzo da cui partire', eur(L.pmi.semProp)],
     [`Holding fino a ${int(L.pmi.holdMax)} documenti`, eur(L.pmi.hold)], [`Forfettaria fino a ${int(L.pmi.forfMax)} documenti`, eur(L.pmi.forf)], ['Documento oltre soglia, a consuntivo', eur(L.pmi.ecc)],
     ['Corrispettivi', `${L.pmi.corr} documenti l'anno (1 × 12)`], ['Prospetto del personale', `${L.pmi.pers} documenti l'anno (5 × 12)`], REGOLA]);
   tabella('l-full', [

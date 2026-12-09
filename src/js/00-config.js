@@ -40,6 +40,7 @@ const LISTINO = Object.freeze({
     // dal Full studi (mail "Richiesta preventivo" del 13/10/2026), non ancora confermata.
     hold: 2500, holdMax: 1500,
     ord2: 3300, ord2Max: 1500,  // ordinaria da 501 a 1.500 documenti
+    semProp: 3300,              // semplificata: prezzo da cui partire (il minimo, 2.700, è il costo azienda)
     sem: 2700, semMax: 500,     // semplificata fino a 500 documenti (2.700 dal 25/11/2026)
     // Forfettaria diretta: 200 € l'anno è il minimo (Ciancarelli 23/10/2026; stesso importo nella mail
     // ING del 20/11, dove Parretta conferma 100 documenti inclusi). Oltre, come le PMI: 1,50 €/documento.
