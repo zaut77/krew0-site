@@ -49,6 +49,7 @@ apparente.
 - PMI (minimi): holding 2.500 €, semplificata 2.700 €, ordinaria fino a 500 documenti 2.900 €, da 501 a 1.500 documenti 3.300 €. Documenti = fatture attive + passive + corrispettivi (1 × 12) + prospetto del personale (5 × 12).
 - Canone mensile = importo annuo / 12, mostrato con e senza IVA.
 - Modulo Excel per gli studi: `assets/modulo-clienti.xlsx`, generato da `tools/modulo.py`; letto nel browser da `62-modulo.js`.
+- Forfettario diretto (preventivo e contratto, pulsante "Forfettaria" nella scheda PMI): 200 € l'anno minimo, 100 documenti inclusi, poi 1,50 €/documento; PEC opzionale 40 € + IVA l'anno. Contratto: bozza derivata dal testo PMI (senza IVA, IRAP, 770, bilancio), da far validare.
 - Forfettarie: 200 € fissi per cliente in ogni servizio; in Light contano per la fascia, come ogni altra licenza.
 
 Per cambiare un prezzo si modifica `LISTINO` in `00-config.js` e si rilancia la build.

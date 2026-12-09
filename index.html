@@ -228,7 +228,7 @@ td.chk{text-align:center}
   <h1>Che preventivo ti serve?</h1>
   <p class="lead">Scegli il canale, inserisci pochi numeri e scarica il preventivo già impaginato.</p>
   <div class="choices">
-    <a class="choice" href="#pmi"><b>PMI</b><small>Regime contabile e numero di fatture: ottieni canone annuo, eccedenza stimata e totale.</small><em>Preventivo PMI</em></a>
+    <a class="choice" href="#pmi"><b>PMI e forfettari</b><small>Regime contabile (anche forfettario) e numero di fatture: ottieni canone annuo, eccedenza stimata, totale e contratto.</small><em>Preventivo PMI / forfettari</em></a>
     <a class="choice" href="#commercialisti"><b>Commercialisti</b><small>Parti da quanti clienti ha lo studio e da cosa vuole delegare: ottieni il prezzo cliente per cliente, con sconti e totale.</small><em>Preventivo studio</em></a>
   </div>
   <p class="minor">I dati che inserisci restano solo in questa scheda del browser: non vengono salvati né inviati a nessun server. Prima volta? <a href="#guida">Guarda la guida animata</a>. I prezzi di listino sono fissi: <a href="#listino">consulta listino e regole</a>.</p>
@@ -236,11 +236,11 @@ td.chk{text-align:center}
 
 <!-- PMI -->
 <section id="v-pmi" class="view" hidden>
-  <div class="titlebar"><h1>Preventivo PMI</h1><button class="btn ghost" type="button" data-wipe>Cancella i dati</button></div>
+  <div class="titlebar"><h1>Preventivo PMI e forfettari</h1><button class="btn ghost" type="button" data-wipe>Cancella i dati</button></div>
   <div class="notes" data-wipemsg></div>
   <div class="cols">
     <div class="card">
-      <h2>Dati dell'azienda</h2>
+      <h2>Dati del cliente</h2>
       <div class="grid2">
         <label class="f">Ragione sociale<input autocomplete="off" id="pmi-nome" type="text" placeholder="Es. Rossi Srl"></label>
         <label class="f">Preparato da<input autocomplete="off" id="pmi-prep" type="text" placeholder="Nome e cognome"></label>
@@ -249,7 +249,7 @@ td.chk{text-align:center}
         <label class="f">Valido fino al<input autocomplete="off" id="pmi-val" type="text" placeholder="gg/mm/aaaa"></label>
       </div>
       <label class="f">Regime contabile
-        <div class="seg" id="pmi-reg"><button type="button" data-r="ord" class="on">Ordinaria</button><button type="button" data-r="sem">Semplificata</button><button type="button" data-r="hold">Holding</button></div></label>
+        <div class="seg" id="pmi-reg"><button type="button" data-r="ord" class="on">Ordinaria</button><button type="button" data-r="sem">Semplificata</button><button type="button" data-r="hold">Holding</button><button type="button" data-r="forf">Forfettaria</button></div></label>
       <div class="grid2">
         <label class="f">Fatture attive all'anno<input autocomplete="off" id="pmi-att" type="number" min="0" inputmode="numeric" value="320"></label>
         <label class="f">Fatture passive e ricevute all'anno<input autocomplete="off" id="pmi-pas" type="number" min="0" inputmode="numeric" value="410"></label>
@@ -280,7 +280,7 @@ td.chk{text-align:center}
     <div class="sheetscroll"><div class="sheet" id="pmi-sheet"></div></div>
   </div>
   <div class="card sheetbox">
-    <div class="row" style="justify-content:space-between"><h2>Contratto PMI</h2><span class="row"><button class="btn ghost" type="button" data-view="pmi">Visualizza</button><button class="btn ghost" type="button" data-blank="pmi">Contratto vuoto</button><button class="btn" type="button" data-pdf="pmi-c">Scarica il contratto in PDF</button></span></div>
+    <div class="row" style="justify-content:space-between"><h2>Contratto</h2><span class="row"><button class="btn ghost" type="button" data-view="pmi">Visualizza</button><button class="btn ghost" type="button" data-blank="pmi">Contratto vuoto</button><button class="btn" type="button" data-pdf="pmi-c">Scarica il contratto in PDF</button></span></div>
     <p class="hint">Canone mensile, soglia e ragione sociale arrivano dal preventivo qui sopra. I campi evidenziati si compilano e si correggono scrivendoci dentro; le caselle si spuntano con un clic. "Contratto vuoto" scarica lo stesso contratto con tutti i campi in bianco, prezzi compresi, da compilare a mano.</p>
     <p class="hint" data-pdfmsg="pmi-c" hidden></p>
     <div class="notes" id="pmi-cerr" role="alert"></div>
@@ -417,7 +417,7 @@ Cordiali saluti</div>
     <div class="card"><h2>Preventivo PMI</h2><ol class="steps">
       <li><b>Apri PMI</b> dalla home o dalla barra in alto.</li>
       <li><b>Scrivi ragione sociale, il tuo nome e l'email del cliente</b>. Numero del preventivo e validità sono già proposti e si possono cambiare.</li>
-      <li><b>Scegli il regime</b> (ordinaria, semplificata o holding) e inserisci <b>fatture attive e passive</b> dell'anno. Spunta i corrispettivi (12 documenti) e il personale dipendente (60 documenti) se ci sono. Nel conto trovi anche il <b>canone mensile</b>, con e senza IVA.</li>
+      <li><b>Scegli il regime</b> (ordinaria, semplificata, holding o forfettaria) e inserisci <b>fatture attive e passive</b> dell'anno. Spunta i corrispettivi (12 documenti) e il personale dipendente (60 documenti) se ci sono. Nel conto trovi anche il <b>canone mensile</b>, con e senza IVA.</li>
       <li><b>Leggi il conto</b>: fascia, minimo di listino, eccedenza stimata e totale con IVA.</li>
       <li><b>Prezzo proposto</b>: lascialo vuoto per il minimo, oppure scrivi un importo più alto. Sotto il minimo il PDF non si scarica.</li>
       <li><b>Scarica il PDF</b> del preventivo, oppure <b>Invia per email</b>: tu resti sempre in copia.</li>
@@ -908,6 +908,9 @@ const LISTINO = Object.freeze({
     hold: 2500, holdMax: 1500,
     ord2: 3300, ord2Max: 1500,  // ordinaria da 501 a 1.500 documenti
     sem: 2700, semMax: 500,     // semplificata fino a 500 documenti (2.700 dal 25/11/2026)
+    // Forfettaria diretta: 200 € l'anno è il minimo (Ciancarelli 23/10/2026; stesso importo nella mail
+    // ING del 20/11, dove Parretta conferma 100 documenti inclusi). Oltre, come le PMI: 1,50 €/documento.
+    forf: 200, forfMax: 100,
     ecc: 1.5,                   // € per documento oltre soglia, a consuntivo
     corr: 12,                   // corrispettivi: 1 documento al mese
     pers: 60,                   // prospetto del personale: 5 documenti al mese (regola del 19/11/2026)
@@ -1113,7 +1116,7 @@ function prezzoCliente(c, prezzoRiga) {
 
 /**
  * Preventivo PMI.
- * @param {{reg:'ord'|'sem'|'hold', att:number, pas:number, corr:boolean, pers:boolean, ov:?number}} d
+ * @param {{reg:'ord'|'sem'|'hold'|'forf', att:number, pas:number, corr:boolean, pers:boolean, ov:?number}} d
  *        documenti = fatture attive + passive + corrispettivi (1 × 12) + prospetto del personale (5 × 12)
  *        ov = prezzo proposto; null = minimo di listino
  */
@@ -1121,7 +1124,8 @@ function calcPmi(d) {
   const L = LISTINO.pmi;
   const docs = d.att + d.pas + (d.corr ? L.corr : 0) + (d.pers ? L.pers : 0);
   let base, soglia, nome;
-  if (d.reg === 'sem') { base = L.sem; soglia = L.semMax; nome = 'Semplificata'; }
+  if (d.reg === 'forf') { base = L.forf; soglia = L.forfMax; nome = 'Forfettaria'; }
+  else if (d.reg === 'sem') { base = L.sem; soglia = L.semMax; nome = 'Semplificata'; }
   else if (d.reg === 'hold') { base = L.hold; soglia = L.holdMax; nome = 'Holding'; }
   else if (docs <= L.ord1Max) { base = L.ord1; soglia = L.ord1Max; nome = 'Ordinaria'; }
   else { base = L.ord2; soglia = L.ord2Max; nome = 'Ordinaria'; }
@@ -1515,6 +1519,23 @@ La Società di servizi ______________________________
 ${PRIVACY}
 ${SEPA('Yuxme S.r.l.')}`;
 
+/**
+ * Contratto forfettari (BOZZA): deriva dal testo PMI, di cui conserva tutte le clausole,
+ * togliendo solo ciò che un forfettario non ha (liquidazioni IVA, IRAP, 770, bilancio, colloqui
+ * di consulenza fiscale non presenti nelle fonti) e aggiungendo la casella PEC (40 € + IVA l'anno,
+ * Parretta/Agnoli 20-23/11/2026). Va fatto validare da chi gestisce i contratti.
+ */
+const DSL_FORF=(()=>{
+  const via=['- Liquidazione Iva mensile e trimestrale','- Presentazione e Invio della dichiarazione IVA','- Presentazione e Invio delle comunicazioni dati IVA',
+    '- Predisposizione e Invio dichiarazione Irap','- Predisposizione e Invio Modello 770','- Predisposizione e deposito bilancio d’esercizio','- N. 4 colloqui di consulenza'];
+  const rimossi=[];
+  let t=DSL_PMI.split('\n').filter(r=>{ const k=via.some(v=>r.startsWith(v)); if(k) rimossi.push(r); return !k; }).join('\n');
+  if(rimossi.length!==via.length) throw new Error('DSL_FORF: righe non trovate');
+  const sost=[['in qualità di rappresentate legale della società [[soc|ragione sociale]]','in qualità di titolare dell’attività [[soc|ditta o attività]], regime forfettario'],
+    ['## PRESTAZIONI EXTRA\n','## PRESTAZIONI EXTRA\n[[?x0]] CASELLA PEC, presso provider esterno, con avviso al cliente alla ricezione €40,00+IVA/anno\n']];
+  for(const [a,b] of sost){ if(!t.includes(a)) throw new Error('DSL_FORF: testo non trovato: '+a.slice(0,30)); t=t.replace(a,b); }
+  return t;
+})();
 const ST_INTRO=`Il Servizio consiste nella fornitura di un'infrastruttura tecnologica integrata (Gestionale, Web App e AI) finalizzata all'automazione del data entry contabile e al servizio di consulenza in ambito contabile e dichiarativi fiscali.
 Con il servizio full viene concesso, per ogni utente del Cliente, l’accesso alla piattaforma integrata con IA per l’emissione, la ricezione e il caricamento dei documenti, la consultazione quotidiana di dashboard con i principali dati contabili aggiornati, la tenuta della contabilità ed elaborazione adempimenti fiscali, il supporto di un Cont Controller dedicato, che registrerà e supervisionerà la contabilità e curerà l’elaborazione dei dichiarativi routinari, Accounting Manager che svolgerà l’attività di consulenza periodica oltre che chisura delle situazioni annuali con calcolo imposte, elaborazione dichiarativi e deposito di Bilanci.`;
 /* u = unità dell'eccedenza Full scelta nel menu del contratto (61): documenti o righe di libro giornale.
@@ -2086,8 +2107,8 @@ function renderPmi() {
   const numero = $('#pmi-num').value.trim(), valido = $('#pmi-val').value.trim();
   $('#pmi-val').classList.toggle('bad', !!valido && !!vDate(valido));
   Q.pmi = {
-    file: 'Preventivo Yuxme PMI' + (nome ? ' - ' + nome : ''), blocked: r.sotto, data: today(), footer: piede(numero, prep, valido),
-    meta: metaNumero(numero, valido).concat([['Cliente', nome || 'Da indicare'], ['Servizio', 'Contabilità PMI'], ['Regime contabile', r.nome], ['Documenti all\'anno', int(r.docs)]],
+    file: (pmi.reg === 'forf' ? 'Preventivo Yuxme forfettari' : 'Preventivo Yuxme PMI') + (nome ? ' - ' + nome : ''), blocked: r.sotto, data: today(), footer: piede(numero, prep, valido),
+    meta: metaNumero(numero, valido).concat([['Cliente', nome || 'Da indicare'], ['Servizio', pmi.reg === 'forf' ? 'Contabilità forfettari' : 'Contabilità PMI'], ['Regime contabile', r.nome], ['Documenti all\'anno', int(r.docs)]],
       prep ? [['Preparato da', prep]] : []),
     cols: [{ t: 'Voce' }, { t: 'Dettaglio' }, { t: 'Importo annuo', r: 1 }],
     rows: [['Canone annuo', `${r.nome}, fino a ${int(r.soglia)} documenti`, eur(r.appl)]]
@@ -2105,7 +2126,8 @@ function renderPmi() {
   const a = C.pmi.auto;
   a.soc = nome; a.canone = dec(r.appl / 12); a.soglia = int(r.soglia); a.data = today(); a.sepa = '1';
   C.pmi.min = { canone: r.base / 12 };
-  C.pmi.file = CONTRATTO_FILE.pmi + (nome ? '_' + nome : '');
+  C.pmi.dsl = pmi.reg === 'forf' ? DSL_FORF : DSL_PMI;
+  C.pmi.file = (pmi.reg === 'forf' ? 'yuxme_forfettari' : CONTRATTO_FILE.pmi) + (nome ? '_' + nome : '');
   renderContract('pmi');
   syncOutput('pmi');
 }
@@ -2114,7 +2136,10 @@ function renderPmi() {
 
 $('#pmi-reg').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  pmi.reg = b.dataset.r;
+  const prima = pmi.reg; pmi.reg = b.dataset.r;
+  // passando da/verso la forfettaria, i numeri d'esempio diventano quelli tipici del regime
+  if (pmi.reg === 'forf' && prima !== 'forf' && $('#pmi-att').value === '320' && $('#pmi-pas').value === '410') { $('#pmi-att').value = 40; $('#pmi-pas').value = 40; }
+  if (pmi.reg !== 'forf' && prima === 'forf' && $('#pmi-att').value === '40' && $('#pmi-pas').value === '40') { $('#pmi-att').value = 320; $('#pmi-pas').value = 410; }
   $('#pmi-reg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
   renderPmi();
 });
@@ -2941,7 +2966,7 @@ $('#brandmark').innerHTML = `<img src="${BRAND.logo}" alt="Yuxme">`;
   tabella('l-pmi', [
     [`Ordinaria fino a ${int(L.pmi.ord1Max)} documenti`, eur(L.pmi.ord1)], [`Ordinaria da ${int(L.pmi.ord1Max + 1)} a ${int(L.pmi.ord2Max)} documenti`, eur(L.pmi.ord2)],
     [`Semplificata fino a ${int(L.pmi.semMax)} documenti`, eur(L.pmi.sem)],
-    [`Holding fino a ${int(L.pmi.holdMax)} documenti`, eur(L.pmi.hold)], ['Documento oltre soglia, a consuntivo', eur(L.pmi.ecc)],
+    [`Holding fino a ${int(L.pmi.holdMax)} documenti`, eur(L.pmi.hold)], [`Forfettaria fino a ${int(L.pmi.forfMax)} documenti`, eur(L.pmi.forf)], ['Documento oltre soglia, a consuntivo', eur(L.pmi.ecc)],
     ['Corrispettivi', `${L.pmi.corr} documenti l'anno (1 × 12)`], ['Prospetto del personale', `${L.pmi.pers} documenti l'anno (5 × 12)`], REGOLA]);
   tabella('l-full', [
     ['Ordinaria operativa', eur(L.full.op)], ['Ordinaria holding', eur(L.full.hold)],

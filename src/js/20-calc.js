@@ -72,7 +72,7 @@ function prezzoCliente(c, prezzoRiga) {
 
 /**
  * Preventivo PMI.
- * @param {{reg:'ord'|'sem'|'hold', att:number, pas:number, corr:boolean, pers:boolean, ov:?number}} d
+ * @param {{reg:'ord'|'sem'|'hold'|'forf', att:number, pas:number, corr:boolean, pers:boolean, ov:?number}} d
  *        documenti = fatture attive + passive + corrispettivi (1 × 12) + prospetto del personale (5 × 12)
  *        ov = prezzo proposto; null = minimo di listino
  */
@@ -80,7 +80,8 @@ function calcPmi(d) {
   const L = LISTINO.pmi;
   const docs = d.att + d.pas + (d.corr ? L.corr : 0) + (d.pers ? L.pers : 0);
   let base, soglia, nome;
-  if (d.reg === 'sem') { base = L.sem; soglia = L.semMax; nome = 'Semplificata'; }
+  if (d.reg === 'forf') { base = L.forf; soglia = L.forfMax; nome = 'Forfettaria'; }
+  else if (d.reg === 'sem') { base = L.sem; soglia = L.semMax; nome = 'Semplificata'; }
   else if (d.reg === 'hold') { base = L.hold; soglia = L.holdMax; nome = 'Holding'; }
   else if (docs <= L.ord1Max) { base = L.ord1; soglia = L.ord1Max; nome = 'Ordinaria'; }
   else { base = L.ord2; soglia = L.ord2Max; nome = 'Ordinaria'; }

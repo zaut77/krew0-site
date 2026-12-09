@@ -80,6 +80,10 @@ test('importo sotto listino segnalato', () => {
 });
 test('PMI: fasce ed eccedenza', () => {
   quasi(calcPmi({ reg: 'ord', att: 200, pas: 300, corr: false, ov: null }).base, 2900);
+  // forfettaria diretta: 200 € minimo, 100 documenti inclusi, poi 1,50 €
+  quasi(calcPmi({ reg: 'forf', att: 40, pas: 40, corr: false, ov: null }).base, 200);
+  quasi(calcPmi({ reg: 'forf', att: 100, pas: 60, corr: false, ov: null }).ecc, 90);
+  assert.ok(calcPmi({ reg: 'forf', att: 40, pas: 40, corr: false, ov: 150 }).sotto);
   quasi(calcPmi({ reg: 'ord', att: 320, pas: 410, corr: false, ov: null }).base, 3300);
   const s = calcPmi({ reg: 'sem', att: 300, pas: 288, corr: true, ov: null });
   assert.equal(s.docs, 600); quasi(s.ecc, 150); quasi(s.imp, 2850);   // semplificata 2.700 + 100 × 1,50

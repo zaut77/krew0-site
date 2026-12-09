@@ -159,6 +159,23 @@ La Società di servizi ______________________________
 ${PRIVACY}
 ${SEPA('Yuxme S.r.l.')}`;
 
+/**
+ * Contratto forfettari (BOZZA): deriva dal testo PMI, di cui conserva tutte le clausole,
+ * togliendo solo ciò che un forfettario non ha (liquidazioni IVA, IRAP, 770, bilancio, colloqui
+ * di consulenza fiscale non presenti nelle fonti) e aggiungendo la casella PEC (40 € + IVA l'anno,
+ * Parretta/Agnoli 20-23/11/2026). Va fatto validare da chi gestisce i contratti.
+ */
+const DSL_FORF=(()=>{
+  const via=['- Liquidazione Iva mensile e trimestrale','- Presentazione e Invio della dichiarazione IVA','- Presentazione e Invio delle comunicazioni dati IVA',
+    '- Predisposizione e Invio dichiarazione Irap','- Predisposizione e Invio Modello 770','- Predisposizione e deposito bilancio d’esercizio','- N. 4 colloqui di consulenza'];
+  const rimossi=[];
+  let t=DSL_PMI.split('\n').filter(r=>{ const k=via.some(v=>r.startsWith(v)); if(k) rimossi.push(r); return !k; }).join('\n');
+  if(rimossi.length!==via.length) throw new Error('DSL_FORF: righe non trovate');
+  const sost=[['in qualità di rappresentate legale della società [[soc|ragione sociale]]','in qualità di titolare dell’attività [[soc|ditta o attività]], regime forfettario'],
+    ['## PRESTAZIONI EXTRA\n','## PRESTAZIONI EXTRA\n[[?x0]] CASELLA PEC, presso provider esterno, con avviso al cliente alla ricezione €40,00+IVA/anno\n']];
+  for(const [a,b] of sost){ if(!t.includes(a)) throw new Error('DSL_FORF: testo non trovato: '+a.slice(0,30)); t=t.replace(a,b); }
+  return t;
+})();
 const ST_INTRO=`Il Servizio consiste nella fornitura di un'infrastruttura tecnologica integrata (Gestionale, Web App e AI) finalizzata all'automazione del data entry contabile e al servizio di consulenza in ambito contabile e dichiarativi fiscali.
 Con il servizio full viene concesso, per ogni utente del Cliente, l’accesso alla piattaforma integrata con IA per l’emissione, la ricezione e il caricamento dei documenti, la consultazione quotidiana di dashboard con i principali dati contabili aggiornati, la tenuta della contabilità ed elaborazione adempimenti fiscali, il supporto di un Cont Controller dedicato, che registrerà e supervisionerà la contabilità e curerà l’elaborazione dei dichiarativi routinari, Accounting Manager che svolgerà l’attività di consulenza periodica oltre che chisura delle situazioni annuali con calcolo imposte, elaborazione dichiarativi e deposito di Bilanci.`;
 /* u = unità dell'eccedenza Full scelta nel menu del contratto (61): documenti o righe di libro giornale.

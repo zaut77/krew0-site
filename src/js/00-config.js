@@ -41,6 +41,9 @@ const LISTINO = Object.freeze({
     hold: 2500, holdMax: 1500,
     ord2: 3300, ord2Max: 1500,  // ordinaria da 501 a 1.500 documenti
     sem: 2700, semMax: 500,     // semplificata fino a 500 documenti (2.700 dal 25/11/2026)
+    // Forfettaria diretta: 200 € l'anno è il minimo (Ciancarelli 23/10/2026; stesso importo nella mail
+    // ING del 20/11, dove Parretta conferma 100 documenti inclusi). Oltre, come le PMI: 1,50 €/documento.
+    forf: 200, forfMax: 100,
     ecc: 1.5,                   // € per documento oltre soglia, a consuntivo
     corr: 12,                   // corrispettivi: 1 documento al mese
     pers: 60,                   // prospetto del personale: 5 documenti al mese (regola del 19/11/2026)

@@ -44,8 +44,8 @@ function renderPmi() {
   const numero = $('#pmi-num').value.trim(), valido = $('#pmi-val').value.trim();
   $('#pmi-val').classList.toggle('bad', !!valido && !!vDate(valido));
   Q.pmi = {
-    file: 'Preventivo Yuxme PMI' + (nome ? ' - ' + nome : ''), blocked: r.sotto, data: today(), footer: piede(numero, prep, valido),
-    meta: metaNumero(numero, valido).concat([['Cliente', nome || 'Da indicare'], ['Servizio', 'Contabilità PMI'], ['Regime contabile', r.nome], ['Documenti all\'anno', int(r.docs)]],
+    file: (pmi.reg === 'forf' ? 'Preventivo Yuxme forfettari' : 'Preventivo Yuxme PMI') + (nome ? ' - ' + nome : ''), blocked: r.sotto, data: today(), footer: piede(numero, prep, valido),
+    meta: metaNumero(numero, valido).concat([['Cliente', nome || 'Da indicare'], ['Servizio', pmi.reg === 'forf' ? 'Contabilità forfettari' : 'Contabilità PMI'], ['Regime contabile', r.nome], ['Documenti all\'anno', int(r.docs)]],
       prep ? [['Preparato da', prep]] : []),
     cols: [{ t: 'Voce' }, { t: 'Dettaglio' }, { t: 'Importo annuo', r: 1 }],
     rows: [['Canone annuo', `${r.nome}, fino a ${int(r.soglia)} documenti`, eur(r.appl)]]
@@ -63,7 +63,8 @@ function renderPmi() {
   const a = C.pmi.auto;
   a.soc = nome; a.canone = dec(r.appl / 12); a.soglia = int(r.soglia); a.data = today(); a.sepa = '1';
   C.pmi.min = { canone: r.base / 12 };
-  C.pmi.file = CONTRATTO_FILE.pmi + (nome ? '_' + nome : '');
+  C.pmi.dsl = pmi.reg === 'forf' ? DSL_FORF : DSL_PMI;
+  C.pmi.file = (pmi.reg === 'forf' ? 'yuxme_forfettari' : CONTRATTO_FILE.pmi) + (nome ? '_' + nome : '');
   renderContract('pmi');
   syncOutput('pmi');
 }
@@ -72,7 +73,10 @@ function renderPmi() {
 
 $('#pmi-reg').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  pmi.reg = b.dataset.r;
+  const prima = pmi.reg; pmi.reg = b.dataset.r;
+  // passando da/verso la forfettaria, i numeri d'esempio diventano quelli tipici del regime
+  if (pmi.reg === 'forf' && prima !== 'forf' && $('#pmi-att').value === '320' && $('#pmi-pas').value === '410') { $('#pmi-att').value = 40; $('#pmi-pas').value = 40; }
+  if (pmi.reg !== 'forf' && prima === 'forf' && $('#pmi-att').value === '40' && $('#pmi-pas').value === '40') { $('#pmi-att').value = 320; $('#pmi-pas').value = 410; }
   $('#pmi-reg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
   renderPmi();
 });

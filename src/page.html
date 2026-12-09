@@ -16,7 +16,7 @@
   <h1>Che preventivo ti serve?</h1>
   <p class="lead">Scegli il canale, inserisci pochi numeri e scarica il preventivo già impaginato.</p>
   <div class="choices">
-    <a class="choice" href="#pmi"><b>PMI</b><small>Regime contabile e numero di fatture: ottieni canone annuo, eccedenza stimata e totale.</small><em>Preventivo PMI</em></a>
+    <a class="choice" href="#pmi"><b>PMI e forfettari</b><small>Regime contabile (anche forfettario) e numero di fatture: ottieni canone annuo, eccedenza stimata, totale e contratto.</small><em>Preventivo PMI / forfettari</em></a>
     <a class="choice" href="#commercialisti"><b>Commercialisti</b><small>Parti da quanti clienti ha lo studio e da cosa vuole delegare: ottieni il prezzo cliente per cliente, con sconti e totale.</small><em>Preventivo studio</em></a>
   </div>
   <p class="minor">I dati che inserisci restano solo in questa scheda del browser: non vengono salvati né inviati a nessun server. Prima volta? <a href="#guida">Guarda la guida animata</a>. I prezzi di listino sono fissi: <a href="#listino">consulta listino e regole</a>.</p>
@@ -24,11 +24,11 @@
 
 <!-- PMI -->
 <section id="v-pmi" class="view" hidden>
-  <div class="titlebar"><h1>Preventivo PMI</h1><button class="btn ghost" type="button" data-wipe>Cancella i dati</button></div>
+  <div class="titlebar"><h1>Preventivo PMI e forfettari</h1><button class="btn ghost" type="button" data-wipe>Cancella i dati</button></div>
   <div class="notes" data-wipemsg></div>
   <div class="cols">
     <div class="card">
-      <h2>Dati dell'azienda</h2>
+      <h2>Dati del cliente</h2>
       <div class="grid2">
         <label class="f">Ragione sociale<input autocomplete="off" id="pmi-nome" type="text" placeholder="Es. Rossi Srl"></label>
         <label class="f">Preparato da<input autocomplete="off" id="pmi-prep" type="text" placeholder="Nome e cognome"></label>
@@ -37,7 +37,7 @@
         <label class="f">Valido fino al<input autocomplete="off" id="pmi-val" type="text" placeholder="gg/mm/aaaa"></label>
       </div>
       <label class="f">Regime contabile
-        <div class="seg" id="pmi-reg"><button type="button" data-r="ord" class="on">Ordinaria</button><button type="button" data-r="sem">Semplificata</button><button type="button" data-r="hold">Holding</button></div></label>
+        <div class="seg" id="pmi-reg"><button type="button" data-r="ord" class="on">Ordinaria</button><button type="button" data-r="sem">Semplificata</button><button type="button" data-r="hold">Holding</button><button type="button" data-r="forf">Forfettaria</button></div></label>
       <div class="grid2">
         <label class="f">Fatture attive all'anno<input autocomplete="off" id="pmi-att" type="number" min="0" inputmode="numeric" value="320"></label>
         <label class="f">Fatture passive e ricevute all'anno<input autocomplete="off" id="pmi-pas" type="number" min="0" inputmode="numeric" value="410"></label>
@@ -68,7 +68,7 @@
     <div class="sheetscroll"><div class="sheet" id="pmi-sheet"></div></div>
   </div>
   <div class="card sheetbox">
-    <div class="row" style="justify-content:space-between"><h2>Contratto PMI</h2><span class="row"><button class="btn ghost" type="button" data-view="pmi">Visualizza</button><button class="btn ghost" type="button" data-blank="pmi">Contratto vuoto</button><button class="btn" type="button" data-pdf="pmi-c">Scarica il contratto in PDF</button></span></div>
+    <div class="row" style="justify-content:space-between"><h2>Contratto</h2><span class="row"><button class="btn ghost" type="button" data-view="pmi">Visualizza</button><button class="btn ghost" type="button" data-blank="pmi">Contratto vuoto</button><button class="btn" type="button" data-pdf="pmi-c">Scarica il contratto in PDF</button></span></div>
     <p class="hint">Canone mensile, soglia e ragione sociale arrivano dal preventivo qui sopra. I campi evidenziati si compilano e si correggono scrivendoci dentro; le caselle si spuntano con un clic. "Contratto vuoto" scarica lo stesso contratto con tutti i campi in bianco, prezzi compresi, da compilare a mano.</p>
     <p class="hint" data-pdfmsg="pmi-c" hidden></p>
     <div class="notes" id="pmi-cerr" role="alert"></div>
@@ -205,7 +205,7 @@ Cordiali saluti</div>
     <div class="card"><h2>Preventivo PMI</h2><ol class="steps">
       <li><b>Apri PMI</b> dalla home o dalla barra in alto.</li>
       <li><b>Scrivi ragione sociale, il tuo nome e l'email del cliente</b>. Numero del preventivo e validità sono già proposti e si possono cambiare.</li>
-      <li><b>Scegli il regime</b> (ordinaria, semplificata o holding) e inserisci <b>fatture attive e passive</b> dell'anno. Spunta i corrispettivi (12 documenti) e il personale dipendente (60 documenti) se ci sono. Nel conto trovi anche il <b>canone mensile</b>, con e senza IVA.</li>
+      <li><b>Scegli il regime</b> (ordinaria, semplificata, holding o forfettaria) e inserisci <b>fatture attive e passive</b> dell'anno. Spunta i corrispettivi (12 documenti) e il personale dipendente (60 documenti) se ci sono. Nel conto trovi anche il <b>canone mensile</b>, con e senza IVA.</li>
       <li><b>Leggi il conto</b>: fascia, minimo di listino, eccedenza stimata e totale con IVA.</li>
       <li><b>Prezzo proposto</b>: lascialo vuoto per il minimo, oppure scrivi un importo più alto. Sotto il minimo il PDF non si scarica.</li>
       <li><b>Scarica il PDF</b> del preventivo, oppure <b>Invia per email</b>: tu resti sempre in copia.</li>
