@@ -84,6 +84,7 @@ const BRAND = {
   logoContratto: '__ASSET:assets/logo-contratto.png__', // logo dei contratti originali, con la dicitura
   sepaSimbolo: '__ASSET:assets/sepa-simbolo.png__',     // simbolo nel mandato SEPA originale
   sepaFreccia: '__ASSET:assets/sepa-freccia.png__',     // freccia accanto alla firma del mandato
+  spunta: '__ASSET:assets/spunta-firma.png__',          // spunta con evidenziatore: dove deve firmare il cliente
   pdf: { accent: [31, 58, 122], soft: [232, 238, 248], ink: [63, 64, 61], muted: [107, 109, 102], label: [63, 99, 168] },
 };
 /**
